@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Ghost Model Studio</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <div>
+            <p class="eyebrow">SPRINT 1 PROTOTYPE</p>
+            <h1>3D Ghost Model Studio</h1>
+            <p class="subtitle">Preview a clothing design on a hoodie before printing it.</p>
+        </div>
+        <span class="status-pill" id="saveStatus">New project</span>
+    </header>
+
+    <main class="app-shell">
+        <section class="controls-panel" aria-labelledby="controlsHeading">
+            <h2 id="controlsHeading">Design Controls</h2>
+
+            <label for="projectName">Project name</label>
+            <input id="projectName" type="text" maxlength="40" placeholder="Example: School Hoodie">
+
+            <fieldset>
+                <legend>Hoodie view</legend>
+                <div class="button-row" role="group" aria-label="Choose hoodie view">
+                    <button class="view-button active" type="button" data-view="front">Front</button>
+                    <button class="view-button" type="button" data-view="back">Back</button>
+                </div>
+            </fieldset>
+
+            <label for="hoodieColor">Hoodie color</label>
+            <select id="hoodieColor">
+                <option value="#1e293b">Navy</option>
+                <option value="#111827">Black</option>
+                <option value="#9ca3af">Gray</option>
+                <option value="#7f1d1d">Red</option>
+                <option value="#f3f4f6">White</option>
+            </select>
+
+            <label class="upload-label" for="designUpload">Upload a design image</label>
+            <input id="designUpload" type="file" accept="image/png,image/jpeg,image/webp">
+            <p class="help-text">Use a PNG, JPG, or WebP image up to 5 MB.</p>
+            <p class="message" id="uploadMessage" aria-live="polite"></p>
+
+            <div class="slider-group">
+                <label for="designSize">Size <output id="designSizeValue">45%</output></label>
+                <input id="designSize" type="range" min="15" max="80" value="45">
+
+                <label for="positionX">Left and right <output id="positionXValue">0</output></label>
+                <input id="positionX" type="range" min="-110" max="110" value="0">
+
+                <label for="positionY">Up and down <output id="positionYValue">0</output></label>
+                <input id="positionY" type="range" min="-120" max="120" value="0">
+
+                <label for="rotation">Angle <output id="rotationValue">0°</output></label>
+                <input id="rotation" type="range" min="-45" max="45" value="0">
+
+                <label for="opacity">Transparency <output id="opacityValue">100%</output></label>
+                <input id="opacity" type="range" min="20" max="100" value="100">
+            </div>
+
+            <div class="action-row">
+                <button class="primary-button" id="saveProject" type="button">Save Project</button>
+                <button class="secondary-button" id="clearProject" type="button">Start Over</button>
+            </div>
+        </section>
+
+        <section class="preview-panel" aria-labelledby="previewHeading">
+            <div class="preview-heading-row">
+                <div>
+                    <p class="eyebrow">LIVE PREVIEW</p>
+                    <h2 id="previewHeading"><span id="viewLabel">Front</span> of Hoodie</h2>
+                </div>
+                <span class="project-label" id="projectLabel">Untitled Project</span>
+            </div>
+
+            <div class="stage">
+                <div class="hoodie" id="hoodieModel" aria-label="Hoodie design preview">
+                    <div class="hood"></div>
+                    <div class="sleeve sleeve-left"></div>
+                    <div class="sleeve sleeve-right"></div>
+                    <div class="body-shape"></div>
+                    <div class="pocket" id="hoodiePocket"></div>
+                    <div class="drawstring drawstring-left"></div>
+                    <div class="drawstring drawstring-right"></div>
+                    <img id="designImage" alt="Uploaded clothing design preview">
+                    <p class="empty-state" id="emptyState">Upload an image to begin your design.</p>
+                </div>
+            </div>
+
+            <div class="saved-projects">
+                <h3>Saved Project</h3>
+                <div id="savedProjectCard" class="saved-card empty-card">
+                    <span>No saved project yet.</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Created by Moosa Yahya for CS319</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
