@@ -1,54 +1,32 @@
-# 3D Ghost Model Studio — Sprint 1
+# 3D Ghost Model Studio
 
-3D Ghost Model Studio is a simple clothing preview tool. A designer can choose a hoodie color, upload a design image, move and resize the image, switch between the front and back, and save one project in the browser.
+A web app for previewing artwork on a Classic Tee. It runs locally in the browser with React, Three.js, and Vite. Your uploads stay on your computer.
 
-## Technologies
+## Run the source
 
-- HTML
-- CSS
-- JavaScript
-- Browser local storage
+Use Node.js 22.12 or newer and a current Chrome or Edge browser with WebGL 2. Open a terminal in this folder and run:
 
-## Prerequisites
+```sh
+npm install
+npm run dev
+```
 
-- A current version of Chrome, Edge, or Firefox.
-- A computer that can open local HTML files.
+Open the local address Vite prints. No account, environment file, or external service is needed. The original Classic Tee model is `public/classic-tee.glb`.
 
-## Installation and configuration
+To build the web app, run `npm run build`. The build goes into `dist/`. To try the build, run `npm run preview` and open the local address it prints.
 
-There are no packages to install and no settings to configure. Keep `index.html`, `styles.css`, and `app.js` together in the `SourceCode` folder.
+## Try Sprint 1
 
-## How to run the project
+1. Wait for the Classic Tee to load. Select a garment color and switch between **front** and **back**.
+2. Select **Add one or more prints** and choose `public/sample-design.png`. Use the placement controls to move, resize, rotate, or fade the print.
+3. Select **Export PNG** and open the downloaded mockup.
+4. To see the upload validation message, try choosing a `.txt` file. You may need to change the file picker filter to **All files**, or type the filename into the picker.
+5. Select **Start over** to clear the current mockup.
 
-1. Download the repository or copy the complete `SourceCode` folder.
-2. Open `SourceCode` on your computer.
-3. Double-click `index.html` to open it in Chrome, Edge, or Firefox.
-4. The app runs at the local `file:///` address shown in the browser. No account or server is needed.
+## Limits
 
-## How to try the Sprint 1 features
+The Classic Tee is the only garment. The preset control stores basic settings in this browser, but it does not reopen a full project or restore uploaded artwork. Browser support for video recording varies.
 
-1. Type a project name.
-2. Choose the front or back of the hoodie.
-3. Pick a hoodie color.
-4. Upload `sample-design.png` or another PNG, JPG, or WebP image that is 5 MB or smaller. The sample is fictional and can be used to try the app.
-5. Use the sliders to change the image size, position, angle, and transparency.
-6. Select **Save Project**.
-7. Refresh the page. The saved project will load again.
+## Starting point
 
-## Known limitations
-
-- The hoodie is a flat prototype that gives the appearance of a model; it is not a full rotating 3D model yet.
-- Only one project is saved at a time.
-- Projects are saved only in the current browser.
-- The app does not export a PNG preview yet.
-- Each project can use one design image in this Sprint 1 version.
-
-## Project files
-
-- `index.html` — page structure
-- `styles.css` — layout and hoodie appearance
-- `app.js` — controls, validation, and project saving
-- `sample-design.png` — sample image for trying the upload feature
-
-Created by Moosa Yahya for CS319.
-
+This Sprint 1 version adapts the existing Threadlab 3D DTF Garment Studio v0.2.0 source (`0001824ea58631b4b3cf88eccf8b12eac0274df8`). It keeps the original Classic Tee GLB and rendering tools, uses new 3D Ghost Model Studio branding, and limits the browser version to one garment.

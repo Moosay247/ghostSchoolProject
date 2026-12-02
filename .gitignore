@@ -1,16 +1,7 @@
-# Operating system files
+node_modules/
+dist/
+.vite-cache/
+.env*
+*.log
 .DS_Store
 Thumbs.db
-
-# Editor settings
-.vscode/
-.idea/
-
-# Temporary files
-*.tmp
-*.log
-
-# Submitted package and recordings
-*.zip
-*.mp4
-
